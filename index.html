@@ -1,0 +1,182 @@
+<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>BLOOMIBIT</title><style>
+*{box-sizing:border-box}body{margin:0;background:#f5efe5;color:#3e3850;font-family:system-ui,sans-serif;display:grid;place-items:center;min-height:100dvh;padding:18px}main{width:min(100%,420px)}header{text-align:center;letter-spacing:5px;font-weight:900;font-size:25px}small{letter-spacing:2px;color:#82788d}.shell{background:#c8b5ee;border:3px solid #a38bcf;border-radius:48px;padding:24px;box-shadow:0 12px 0 #a38bcf,0 22px 35px #58476b33;margin:18px 0 28px}.screen{background:#dce8b4;border:8px solid #807696;border-radius:23px;padding:14px;color:#414f39;box-shadow:inset 0 3px 12px #53634133}.top{display:flex;justify-content:space-between;font-size:12px;font-weight:bold}.scene{height:190px;position:relative;display:grid;place-items:center;overflow:hidden;background:linear-gradient(transparent 85%,#a9bf83 85%);border-bottom:2px solid #829561}.pet{width:132px;height:132px;image-rendering:pixelated;animation:bob 1.5s infinite ease-in-out}.sleep{animation:none;transform:rotate(-12deg)}@keyframes bob{50%{transform:translateY(-9px)}}.spark{position:absolute;top:8px;right:10px;font-size:24px}.message{text-align:center;font-size:13px;min-height:36px;padding:8px 0 0}.stats{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:12px}.stat{font-size:11px;font-weight:bold}.track{height:8px;background:#b5c297;border-radius:8px;overflow:hidden;margin-top:3px}.fill{height:100%;background:#5d8050;transition:width .3s}.controls{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:22px}button{font:inherit;cursor:pointer;touch-action:manipulation;border:0}.controls button{background:#fff3dc;border-radius:16px;padding:12px 3px;color:#54445e;font-weight:800;box-shadow:0 4px 0 #9a82bd;font-size:12px}.controls button:active{transform:translateY(4px);box-shadow:none}.controls b{display:block;font-size:24px;margin-bottom:4px}.footer{text-align:center;font-size:12px;color:#82788d}.footer button{background:none;color:#79648f;text-decoration:underline;padding:10px}.name{cursor:pointer}.night .scene{background:#8493a0}.night .screen{background:#b2bec8}.night .message{color:#354151}dialog{border:0;border-radius:20px;padding:24px;max-width:90%;color:#43394f}dialog::backdrop{background:#33274488}input{padding:10px;border:1px solid #aaa;border-radius:8px;width:100%;font:inherit}dialog button{padding:10px;background:#c8b5ee;border-radius:9px;margin-top:10px}.game{display:flex;gap:8px;justify-content:center}.game button{font-size:30px}.poop{position:absolute;bottom:8px;right:12px;font-size:23px} 
+.extra{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:15px}.extra button{color:#514264;background:#e8dbff;border:1px solid #ad98d4;box-shadow:0 3px 0 #9a82bd;font-weight:800;font-size:13px;padding:13px 6px;border-radius:13px}.extra button:active{transform:translateY(3px);box-shadow:none}.pet{width:160px;height:160px}.shop{width:min(420px,calc(100% - 22px));max-width:none;max-height:88dvh;overflow:auto;background:#fffaf1;box-shadow:0 12px 40px #32234344;padding:20px}.shop h2{font-size:21px;margin:0 0 5px}.shop p{font-size:12px;color:#80748a;margin:0 0 18px}.choices{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}.choice{background:#f1e9fc;border:2px solid transparent!important;border-radius:13px!important;margin:0!important;padding:8px 2px!important;display:grid;justify-items:center;gap:4px;color:#514264;min-width:0;font-size:12px;font-weight:bold}.choice.selected{border-color:#8e71ca!important;background:#e3d3ff}.choice canvas{width:68px;height:68px;image-rendering:pixelated;background:#dae7b5;border-radius:10px}.choice span{line-height:1.3}.shop h3{font-size:14px;margin:17px 0 8px}.close-shop{width:100%;margin-top:18px!important;font-weight:bold;color:#493b5d;padding:13px!important;background:#c8b5ee!important}.shop-preview{display:flex;align-items:center;gap:14px;padding:9px;background:#e0e9c3;border:2px solid #a9b78c;border-radius:14px}.shop-preview canvas{width:96px;height:96px;image-rendering:pixelated}.shop-preview strong{font-size:15px;color:#536341}.shop-preview small{display:block;letter-spacing:0;font-size:12px;color:#596b49;margin-top:7px}.energy-note{font-size:12px}
+
+.top{align-items:center;gap:8px}.top #stage{overflow-wrap:anywhere}.top #clock{white-space:nowrap}.statebar{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:9px 0 4px;font-size:11px;color:#4b5a42}.statebar strong{padding:4px 8px;background:#c6d6a4;border-radius:8px;white-space:nowrap}.night .statebar{color:#394650}.night .statebar strong{background:#96a7b5}.message{background:#f3f7df;border:1px solid #aab98a;border-radius:12px;margin-top:9px;padding:10px 8px;min-height:61px;display:grid;align-content:center;gap:3px;text-align:left;font-size:13px;font-weight:600}.night .message{background:#dce3e8;border-color:#9eacb6}.speaker{font-size:10px;color:#667653;font-weight:800}.night .speaker{color:#536573}.message span:last-child{line-height:1.5}.controls button:disabled,.extra button:disabled,.footer button:disabled,.game button:disabled{opacity:.45;cursor:not-allowed;box-shadow:none;transform:none}.resting .pet{animation:none}.food-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.food-option{display:grid;gap:5px;text-align:left;background:#f1e9fc!important;border:1px solid #d4c2ec!important;padding:12px!important;margin:0!important;border-radius:14px!important;color:#514264}.food-option:disabled{opacity:.45;cursor:not-allowed}.food-emoji{font-size:31px}.food-option strong{font-size:14px}.food-option small{letter-spacing:0;color:#6f627b;font-size:11px;line-height:1.4}.food-status{background:#e7efce;padding:9px 12px;border-radius:10px;line-height:1.5;font-size:12px;font-weight:bold;margin-bottom:13px;color:#526240}.food-foot{font-size:11px!important;margin-top:12px!important;line-height:1.5}.night .scene{background:linear-gradient(#8d9eac 85%,#718490 85%)}@media(max-width:360px){body{padding:10px}.shell{padding:16px}.screen{padding:10px}.controls{gap:9px}.extra{gap:7px}}@media(prefers-reduced-motion:reduce){.pet{animation:none}}
+</style><main><header>BLOOMIBIT<small style="display:block;font-size:10px">LITTLE BITS, GROWING HEARTS.</small></header><div class="shell" id="shell"><div class="screen"><div class="top"><span id="stage"></span><span id="clock"></span></div><div class="statebar"><strong id="state"></strong><span id="recovery"></span></div><div class="scene"><canvas class="pet" id="pet" width="32" height="32"></canvas><span class="spark" id="spark"></span><span class="poop" id="poop"></span></div><div class="message" aria-live="polite"><span class="speaker" id="speaker"></span><span id="message"></span></div><div class="stats" id="stats"></div></div><div class="controls"><button id="feedBtn" onclick="openFood()"><b>🍙</b>먹이 주기</button><button id="playBtn" onclick="openGame()"><b>🎮</b>놀아주기</button><button id="cleanBtn" onclick="act('clean')"><b>🫧</b>씻기기</button><button id="sleepBtn" onclick="act('sleep')"><b>🌙</b><span id="sleepLabel">취침</span></button><button id="loveBtn" onclick="act('love')"><b>💗</b>쓰다듬기</button><button id="healBtn" onclick="act('heal')"><b>💊</b>치료하기</button></div><div class="extra"><button id="pickerBtn" onclick="openPicker()">🐾 블루미 선택</button><button id="wardrobeBtn" onclick="openWardrobe()">👕 옷장</button></div></div><div class="footer"> <span id="info"></span><br><span>🌙 취침 20:30 · ☀️ 기상 08:30</span><br>자동 저장 · <button id="renameBtn" onclick="rename()">이름 변경</button> · <button id="resetBtn" onclick="resetPet()">새로 시작</button></div></main><dialog id="game"><h3>가위바위보!</h3><p id="gameText">무엇을 낼까요?</p><div class="game"><button onclick="play(0)">✌️</button><button onclick="play(1)">✊</button><button onclick="play(2)">✋</button></div><button onclick="document.getElementById('game').close()">닫기</button></dialog><dialog class="shop" id="picker"><h2>나의 블루미</h2><p>나와 함께 자랄 블루미의 모습을 선택해요. 성장 기록은 그대로 유지돼요.</p><div id="speciesChoices" class="choices"></div><button class="close-shop" onclick="$('picker').close()">완료</button></dialog>
+<dialog class="shop" id="wardrobe"><h2>나만의 옷장</h2><p>옷과 모자를 자유롭게 조합해요.</p><div class="shop-preview"><canvas id="wardrobePreview" width="32" height="32"></canvas><div><strong id="outfitName"></strong><small>선택하면 바로 착용돼요!</small></div></div><h3>옷</h3><div class="choices" id="clothesChoices"></div><h3>모자 &amp; 장식</h3><div class="choices" id="hatChoices"></div><button class="close-shop" onclick="$('wardrobe').close()">완료</button></dialog>
+<dialog class="shop" id="foodMenu"><h2>오늘의 메뉴</h2><p>무엇을 먹을까? 맛있는 한 끼를 골라 줘!</p><div class="food-status" id="foodStatus"></div><h3>든든한 한 끼</h3><div class="food-grid" id="mealChoices"></div><h3>가끔 즐기는 간식</h3><div class="food-grid" id="snackChoices"></div><p class="food-foot">음식 효과는 게임 안에서만 적용되는 가상의 능력치야. 간식은 기분을 좋게 해 주지만 블루미가 가끔 배탈이 날 수도 있어.</p><button class="close-shop" onclick="$('foodMenu').close()">닫기</button></dialog>
+<script>
+// BLOOMIBIT: persistent care simulation. All clock calculations use device local time.
+const $=id=>document.getElementById(id),key='pocket-pet-v1';
+const BALANCE={restAfter:180000,restPerMinute:5,sleepPerMinute:30,awakeDrain:.13,nightNeedsMultiplier:.12,offlineLimit:12*60*60*1000,talkMin:45000,talkMax:90000};
+const fresh=()=>({name:'모찌',food:80,fun:80,clean:95,energy:85,health:100,xp:0,born:Date.now(),last:Date.now(),lastAction:Date.now(),sleep:false,nap:false,sick:false,coins:0,species:'rabbit',clothes:'none',hat:'none'});
+const clamp=n=>Math.max(0,Math.min(100,n));
+const randomInt=(lo,hi)=>lo+Math.floor(Math.random()*(hi-lo+1));
+const isNight=(time)=>{const d=new Date(time),m=d.getHours()*60+d.getMinutes();return m>=1230||m<510};
+function nextBoundary(time){const d=new Date(time);if(d.getHours()*60+d.getMinutes()<510){d.setHours(8,30,0,0);return +d}if(d.getHours()*60+d.getMinutes()<1230){d.setHours(20,30,0,0);return +d}d.setDate(d.getDate()+1);d.setHours(8,30,0,0);return +d}
+let p=fresh();try{const saved=JSON.parse(localStorage.getItem(key)||'{}');p={...p,...saved};if(!('lastAction'in saved))p.lastAction=p.last;if(!('nap'in saved))p.nap=!!saved.sleep&&!isNight(p.last)}catch(e){}
+let msg='안녕! 오늘도 만나서 반가워! 😊',effect='',lastTalk=0,nextTalk=0,holdUntil=0,lastHint='',lastMode='';
+function save(){try{localStorage.setItem(key,JSON.stringify(p))}catch(e){}}
+function say(text,emoji='',hold=10000){msg=text;effect=emoji;lastTalk=Date.now();holdUntil=lastTalk+hold;nextTalk=lastTalk+randomInt(BALANCE.talkMin,BALANCE.talkMax)}
+function modeAt(t=Date.now()){if(isNight(t))return'night';if(p.nap)return'nap';return t-p.lastAction>=BALANCE.restAfter?'rest':'awake'}
+function advance(now=Date.now()){
+ if(!Number.isFinite(p.last)||p.last>now){p.last=now;p.lastAction=Math.min(p.lastAction||now,now)}
+ let t=Math.max(p.last,now-BALANCE.offlineLimit);let iterations=0;
+ while(t<now&&iterations++<100){
+  const mode=modeAt(t);if(mode==='night')p.nap=false;
+  let end=Math.min(now,nextBoundary(t));
+  if(mode==='awake')end=Math.min(end,p.lastAction+BALANCE.restAfter);
+  if(mode==='nap'&&p.energy<100)end=Math.min(end,t+(100-p.energy)/BALANCE.sleepPerMinute*60000);
+  if(end<=t){if(mode==='nap'){p.nap=false;p.lastAction=t;continue}end=Math.min(now,t+1)}
+  const minutes=(end-t)/60000,slow=mode==='night'?BALANCE.nightNeedsMultiplier:1;
+  p.food=clamp(p.food-minutes*.15*slow);p.fun=clamp(p.fun-minutes*.12*slow);p.clean=clamp(p.clean-minutes*.11*slow);
+  const rate=mode==='night'||mode==='nap'?BALANCE.sleepPerMinute:mode==='rest'?BALANCE.restPerMinute:-BALANCE.awakeDrain;
+  p.energy=clamp(p.energy+minutes*rate);
+  if(p.sick||p.food<20||p.clean<20||p.energy<=10)p.health=clamp(p.health-minutes*(p.sick?.22:.15)*slow);
+  if(mode==='nap'&&p.energy>=99.999){p.energy=100;p.nap=false;p.lastAction=end}
+  if(isNight(t)&&!isNight(end)){p.nap=false;p.lastAction=end}
+  if(!isNight(t)&&isNight(end))p.nap=false;
+  t=end;
+ }
+ if(isNight(now))p.nap=false;
+ if(p.nap&&p.energy>=100){p.nap=false;p.lastAction=now}
+ p.last=now;p.sleep=['night','nap'].includes(modeAt(now));save()
+}
+function blocked(){return isNight(Date.now())||p.nap||p.energy<=10}
+function touch(){p.lastAction=Date.now()}
+function allowCare(){advance();if(blocked()){render();return false}return true}
+function needsHint(mode){
+ if(mode==='night')return {key:'night',text:'쿨쿨… 내일 아침 8시 30분에 만나! 좋은 꿈 꿔 🌙',emoji:'💤'};
+ if(mode==='nap')return {key:'nap',text:'조금만 자고 올게. 기다려 줘서 고마워! 😴',emoji:'💤'};
+ if(p.energy<=10)return {key:'exhausted',text:'나 너무 피곤해ㅠㅠ 달님 버튼을 눌러서 재워 줄래? 🥺',emoji:'💤'};
+ if(p.sick||p.health<45)return {key:'sick',text:'몸이 좀 불편해. 치료해 주면 좋겠어! 🥺',emoji:'💊'};
+ if(p.energy<28)return {key:'tired',text:'눈이 자꾸 감겨! 낮잠을 자거나 잠깐 쉬고 싶어 😪',emoji:'💤'};
+ if(p.food<35)return {key:'hungry',text:'꼬르륵! 밥 먹을 시간이야. 맛있는 거 줄래? 🍚',emoji:'🍚'};
+ if(p.clean<45)return {key:'dirty',text:'몸이 꼬질꼬질해졌어! 씻겨 주면 뽀송할 거야 🫧',emoji:'🫧'};
+ if(p.fun<40)return {key:'bored',text:'우리 같이 가위바위보 할까? 너랑 놀면 즐거워! 🎮',emoji:'🎮'};
+ if(mode==='rest')return {key:'rest',text:'잠깐 쉬고 있어. 우리 함께 여유를 즐기자! 🌿',emoji:'🌿'};
+ return {key:'happy',text:['오늘도 네가 있어서 기분이 좋아! 💕','실수해도 괜찮아. 다시 해 보면 돼! 🌱','우리 함께 조금씩 자라 보자! ✨','네가 웃으면 나도 웃음이 나! 😊','잘 쉬는 것도 멋진 일이야! 🌈','오늘도 열심히 한 너를 응원해! 💗','작은 친절이 세상을 따뜻하게 해! ☀️'][randomInt(0,6)],emoji:'💕'}
+}
+function chatter(mode,now){const important=needsHint(mode);
+ if(important.key!==lastHint&&(now>=holdUntil||['night','nap','exhausted'].includes(important.key)||mode!==lastMode)){
+  if(lastMode==='night'&&mode==='awake')say('좋은 아침! 푹 자고 일어났어. 오늘도 함께하자! ☀️','☀️');
+  else say(important.text,important.emoji);
+  lastHint=important.key;
+ }else if(now>=nextTalk&&now>=holdUntil){say(important.text,important.emoji);lastHint=important.key}
+ lastMode=mode
+}
+const species={rabbit:{name:'토끼',body:'#f5dabb',shade:'#d7b38d',inner:'#ee9da9'},cat:{name:'고양이',body:'#ebbf8b',shade:'#bd895e',inner:'#e9a0a1'},dog:{name:'강아지',body:'#e0b483',shade:'#946844',inner:'#bc8867'},bear:{name:'곰돌이',body:'#c59667',shade:'#916b4e',inner:'#e7b48d'},chick:{name:'병아리',body:'#f8de77',shade:'#dfb44c',inner:'#f5ba5c'},fox:{name:'여우',body:'#ea9a54',shade:'#be6746',inner:'#f4c4a0'}};
+const clothes={none:'기본',stripe:'줄무늬 티셔츠',overalls:'멜빵바지',dress:'보라 원피스',hoodie:'초록 후드',sailor:'세일러복'};
+const hats={none:'기본',bow:'리본',cap:'야구 모자',flower:'꽃 장식',crown:'왕관',beret:'베레모'};
+function art(canvas,pet){let c=canvas.getContext('2d');c.clearRect(0,0,32,32);let sp=species[pet.species]||species.rabbit,body=sp.body,shade=sp.shade,inner=sp.inner,o='#514a45',white='#fff2da';function r(x,y,w,h,col){c.fillStyle=col;c.fillRect(x,y,w,h)}function shape(rows,x,y,col){rows.forEach((row,j)=>[...row].forEach((v,i)=>{if(v==='1')r(x+i,y+j,1,1,col)}))}
+const mature=pet.xp>=100;
+r(8,28,16,1,'#94a574');r(11,29,10,1,'#a5b589');
+if(pet.species==='fox'){r(22,19,4,7,o);r(24,16,4,8,o);r(23,20,3,5,body);r(25,17,2,5,body);r(25,17,2,2,white)}
+if(pet.species==='cat'){r(23,21,4,2,o);r(26,17,2,6,o);r(26,18,1,3,shade)}
+// body and little feet
+r(10,19,12,8,o);r(8,21,16,5,o);r(11,20,10,6,body);r(9,22,14,3,body);r(10,26,5,2,o);r(17,26,5,2,o);r(11,26,3,1,shade);r(18,26,3,1,shade);
+// species silhouette
+if(pet.species==='rabbit'){let y=pet.xp>=35?2:4;for(let x of [7,21]){r(x+1,y,4,1,o);r(x,y+1,6,9-y+3,o);r(x+1,y+1,4,9-y+2,body);r(x+2,y+2,2,9-y,inner)}}
+if(pet.species==='cat'||pet.species==='fox'){shape(['10000','11000','11100','11110','11111'],6,5,o);shape(['00001','00011','00111','01111','11111'],21,5,o);shape(['100','110','111'],7,7,body);shape(['001','011','111'],22,7,body);r(8,9,2,2,inner);r(22,9,2,2,inner)}
+if(pet.species==='bear'){for(let x of [5,21]){r(x+1,6,5,1,o);r(x,7,7,6,o);r(x+1,7,5,5,body);r(x+2,8,3,3,inner)}}
+if(pet.species==='chick'){r(13,4,2,5,o);r(15,6,2,3,o);r(14,5,1,3,body)}
+// head
+r(9,8,14,1,o);r(6,10,20,10,o);r(8,9,16,12,o);r(7,11,18,8,body);r(9,10,14,10,body);r(9,19,14,1,shade);
+if(pet.species==='dog'){for(let x of [4,24]){r(x+1,9,3,1,o);r(x,10,4,9,o);r(x+1,10,2,8,shade);r(x,18,3,1,o)}}
+if(pet.species==='fox'){r(8,17,6,2,white);r(18,17,6,2,white);r(12,18,8,2,white)}
+if(pet.species==='cat'){r(15,10,2,2,shade);r(12,10,1,2,shade);r(19,10,1,2,shade);r(7,15,3,1,shade);r(22,15,3,1,shade)}
+if(pet.species==='bear'||pet.species==='dog'){r(13,15,6,4,white)}
+if(pet.sleep){r(10,14,3,1,o);r(19,14,3,1,o)}else{r(11,13,2,3,o);r(19,13,2,3,o);r(11,13,1,1,white);r(19,13,1,1,white)}
+r(8,17,3,1,inner);r(21,17,3,1,inner);
+if(pet.species==='chick'){r(14,15,4,2,'#d88d37');r(15,17,2,1,'#d88d37')}else{r(15,16,2,1,o);r(14,17,1,1,o);r(17,17,1,1,o)}
+// clothes in separate slot
+switch(pet.clothes){case 'stripe':r(11,21,10,5,'#f9f3db');r(9,22,2,3,'#f9f3db');r(21,22,2,3,'#f9f3db');r(11,22,10,1,'#b56e82');r(11,24,10,1,'#b56e82');break;
+case 'overalls':r(11,21,10,5,'#7899c2');r(11,20,2,3,'#7899c2');r(19,20,2,3,'#7899c2');r(13,21,1,1,'#f6db85');r(18,21,1,1,'#f6db85');r(15,23,3,2,'#abc3dc');break;
+case 'dress':r(12,21,8,3,'#b49add');r(10,24,12,3,'#b49add');r(9,26,14,1,'#9776c4');r(11,25,2,1,'#eadeff');r(19,25,2,1,'#eadeff');break;
+case 'hoodie':r(9,21,14,5,'#729e82');r(10,20,12,1,'#515f56');r(14,21,1,2,white);r(17,21,1,2,white);r(13,24,6,1,'#54836a');break;
+case 'sailor':r(9,21,14,5,white);r(12,21,8,1,'#567299');r(13,22,6,1,'#567299');r(15,23,2,2,'#cc7773');r(9,25,14,1,'#567299');break}
+switch(pet.hat){case 'bow':r(7,7,5,4,o);r(13,7,5,4,o);r(8,8,4,2,'#d788b0');r(13,8,4,2,'#d788b0');r(12,8,1,2,'#ad5c85');break;
+case 'cap':r(9,4,13,1,o);r(7,5,17,4,o);r(8,5,15,3,'#7599c0');r(20,8,7,2,'#567899');r(15,5,2,2,white);break;
+case 'flower':r(22,6,3,7,white);r(20,8,7,3,white);r(22,8,3,3,'#e7ad53');r(25,11,2,1,'#719a75');break;
+case 'crown':r(10,7,12,3,'#b77b3b');r(10,4,2,4,'#edc56a');r(15,3,2,5,'#edc56a');r(20,4,2,4,'#edc56a');r(11,7,10,2,'#edc56a');r(15,7,2,1,'#d97e8f');break;
+case 'beret':r(10,4,13,1,o);r(7,5,18,3,o);r(8,5,16,2,'#af727b');r(12,8,11,1,'#975b67');r(17,3,2,1,o);break;
+default:if(mature){r(14,6,4,1,'#e8ba66');r(15,5,2,3,'#e8ba66')}}
+if(pet.sick||pet.health<35)r(16,11,2,2,'#93a8a2')
+}
+function draw(){art($('pet'),p);$('pet').className='pet'+(p.sleep?' sleep':'')}
+function optionsFor(container,items,field){let el=$(container);el.replaceChildren();Object.entries(items).forEach(([id,item])=>{let b=document.createElement('button');b.type='button';b.className='choice'+(p[field]===id?' selected':'');b.setAttribute('aria-pressed',String(p[field]===id));let canvas=document.createElement('canvas');canvas.width=canvas.height=32;let label=document.createElement('span');label.textContent=typeof item==='string'?item:item.name;b.append(canvas,label);art(canvas,{...p,[field]:id,sleep:false});b.onclick=()=>{if(!allowCare())return;touch();p[field]=id;say(field==='species'?'새로운 모습이야! ✨':'새 옷이 마음에 들어! 💕','✨');render();if(field==='species')optionsFor('speciesChoices',species,'species');else refreshWardrobe()};el.append(b)})}
+function openPicker(){if(!allowCare())return;touch();optionsFor('speciesChoices',species,'species');$('picker').showModal()}
+function refreshWardrobe(){art($('wardrobePreview'),{...p,sleep:false});$('outfitName').textContent=clothes[p.clothes]+' · '+hats[p.hat];optionsFor('clothesChoices',clothes,'clothes');optionsFor('hatChoices',hats,'hat')}
+function openWardrobe(){if(!allowCare())return;touch();refreshWardrobe();$('wardrobe').showModal()}
+const foods=[
+ {id:'rice',name:'주먹밥',icon:'🍙',group:'meal',food:[18,29],energy:[4,10],fun:[2,5],health:[2,5],risk:0},
+ {id:'soup',name:'채소 수프',icon:'🥣',group:'meal',food:[20,32],energy:[8,14],fun:[2,6],health:[5,10],risk:0},
+ {id:'apple',name:'사과',icon:'🍎',group:'meal',food:[10,18],energy:[5,12],fun:[4,8],health:[3,8],risk:0},
+ {id:'fish',name:'생선구이',icon:'🐟',group:'meal',food:[24,34],energy:[8,16],fun:[2,6],health:[4,8],risk:0},
+ {id:'yogurt',name:'요거트',icon:'🥛',group:'meal',food:[13,22],energy:[4,9],fun:[5,9],health:[3,7],risk:0},
+ {id:'sandwich',name:'샌드위치',icon:'🥪',group:'meal',food:[20,30],energy:[5,12],fun:[5,9],health:[2,6],risk:0},
+ {id:'cookie',name:'쿠키',icon:'🍪',group:'snack',food:[8,15],energy:[1,6],fun:[9,17],health:[0,0],risk:.12},
+ {id:'icecream',name:'아이스크림',icon:'🍦',group:'snack',food:[8,16],energy:[0,5],fun:[10,20],health:[0,0],risk:.16},
+ {id:'chips',name:'감자칩',icon:'🍟',group:'snack',food:[12,21],energy:[1,7],fun:[8,16],health:[0,0],risk:.15},
+ {id:'cake',name:'케이크',icon:'🍰',group:'snack',food:[14,23],energy:[2,8],fun:[10,20],health:[0,0],risk:.18}
+];
+function foodCard(f){const b=document.createElement('button');b.type='button';b.className='food-option';b.disabled=p.food>=95||blocked();const icon=document.createElement('span');icon.className='food-emoji';icon.textContent=f.icon;const title=document.createElement('strong');title.textContent=f.name;const info=document.createElement('small');info.textContent='포만감 +'+f.food.join('~')+' · 체력 +'+f.energy.join('~');const detail=document.createElement('small');detail.textContent=f.risk?'행복 +'+f.fun.join('~')+' · 배탈 '+Math.round(f.risk*100)+'%':'건강 +'+f.health.join('~')+' · 행복 +'+f.fun.join('~');b.append(icon,title,info,detail);b.onclick=()=>feed(f.id);return b}
+function refreshFood(){const status=$('foodStatus');status.textContent=p.food>=95?'배가 이미 가득 찼어! 😊':'포만감 '+Math.round(p.food)+'% · 체력 '+Math.round(p.energy)+'%';$('mealChoices').replaceChildren(...foods.filter(f=>f.group==='meal').map(foodCard));$('snackChoices').replaceChildren(...foods.filter(f=>f.group==='snack').map(foodCard))}
+function openFood(){if(!allowCare())return;touch();refreshFood();$('foodMenu').showModal();render()}
+function feed(id){
+ if(!allowCare())return;const f=foods.find(x=>x.id===id);if(!f)return;
+ if(p.food>=95){say('배가 아직 든든해! 다음에 먹을게 😊','💕');render();return}
+ touch();const old={food:p.food,energy:p.energy,fun:p.fun,health:p.health};
+ for(const k of ['food','energy','fun','health'])p[k]=clamp(p[k]+randomInt(...f[k]));
+ p.clean=clamp(p.clean-5);p.xp+=5;let illness=false;
+ if(f.risk&&Math.random()<f.risk){p.sick=true;p.health=clamp(p.health-randomInt(12,25));illness=true}
+ const delta=k=>Math.round(p[k]-old[k]);const summary='포만감 +'+delta('food')+' · 체력 +'+delta('energy')+' · 행복 +'+delta('fun')+(delta('health')?' · 건강 '+(delta('health')>0?'+':'')+delta('health'):'');
+ say(illness?'앗, 배가 아파ㅠㅠ 치료해 줄래? 🥺 '+summary:'냠냠! '+f.name+' 맛있다! 고마워 😊 '+summary,illness?'💊':f.icon,15000);
+ $('foodMenu').close();render()
+}
+function setText(id,value){const e=$(id);if(e.textContent!==value)e.textContent=value}
+function render(){
+ advance();const now=Date.now(),mode=modeAt(now),lock=blocked(),night=mode==='night',nap=mode==='nap';chatter(mode,now);
+ $('shell').classList.toggle('night',night||nap);$('shell').classList.toggle('resting',mode==='rest');
+ setText('stage',p.name+' · '+(species[p.species]||species.rabbit).name+' · '+(p.xp>=100?'성체':p.xp>=35?'성장기':'아기'));
+ setText('clock',new Date(now).toLocaleTimeString('ko-KR',{hour:'2-digit',minute:'2-digit'}));
+ setText('state',night?'🌙 취침':nap?'😴 낮잠':mode==='rest'?'🌿 휴식':p.energy<=10?'🥺 지침':'☀️ 활동');
+ setText('recovery',night||nap?'체력 +5% / 10초':mode==='rest'?'체력 +5% / 1분':p.energy<=10?'취침이 필요해':'3분 뒤 자동 휴식');
+ setText('speaker',p.name+'의 한마디');setText('message',msg);
+ setText('spark',night||nap?'Z z':mode==='rest'?'🌿':effect);setText('poop',p.clean<45?'💩':'');
+ $('stats').innerHTML=[['food','🍙 포만감'],['fun','💗 행복'],['clean','🫧 청결'],['energy','⚡ 체력'],['health',p.sick?'💊 건강 (아픔)':'✚ 건강'],['xp','★ 성장']].map(([k,l])=>`<div class="stat">${l} ${Math.min(100,Math.round(p[k]))}%<div class="track"><div class="fill" style="width:${Math.min(100,p[k])}%;background:${p[k]<25&&k!=='xp'?'#b66b56':''}"></div></div></div>`).join('');
+ setText('info',`함께한 날 ${Math.floor((now-p.born)/86400000)+1}일 · 🪙 ${p.coins} Bloom Coin`);
+ for(const id of ['feedBtn','playBtn','cleanBtn','loveBtn','healBtn','pickerBtn','wardrobeBtn','renameBtn','resetBtn'])$(id).disabled=lock;
+ $('sleepBtn').disabled=night||(nap&&p.energy<=10);setText('sleepLabel',night?'취침 중':nap?'기상':'취침');
+ if(lock)for(const id of ['game','picker','wardrobe','foodMenu'])if($(id).open)$(id).close();
+ draw();save()
+}
+function act(a){
+ advance();if(a==='sleep'){
+  if(isNight(Date.now())){render();return}
+  if(p.nap){if(p.energy<=10){render();return}p.nap=false;touch();say('잘 잤어! 다시 함께 놀 수 있어 ☀️','☀️')}
+  else{touch();p.nap=true;say('이제 잠들게. 좋은 꿈 꿀 거야! 😴','💤')}
+  render();return
+ }
+ if(!allowCare())return;touch();let xp=0;
+ switch(a){
+ case'feed':openFood();return;
+ case'clean':if(p.clean>=98){say('이미 뽀송뽀송해! 😊','✨');break}p.clean=100;say('와, 뽀송뽀송해졌어! 고마워 🫧','✨');xp=4;break;
+ case'love':if(p.fun>=98){say('너를 만나서 정말 행복해! 💕','💕');break}p.fun=clamp(p.fun+12);say('따뜻한 마음이 느껴져! 나도 사랑해 💗','💗');xp=2;break;
+ case'heal':if(!p.sick&&p.health>=95){say('나는 아주 건강해! 걱정해 줘서 고마워 😊','✨');break}p.sick=false;p.health=clamp(p.health+30);say('덕분에 훨씬 편해졌어! 고마워 💗','✨');xp=2;break;
+ }
+ p.xp+=xp;render()
+}
+function openGame(){if(!allowCare())return;touch();setText('gameText','무엇을 낼까요?');$('game').showModal();render()}
+function play(n){
+ if(!allowCare())return;touch();let m=Math.floor(Math.random()*3),win=(n-m+3)%3===1;
+ p.energy=clamp(p.energy-6);p.fun=clamp(p.fun+12);p.xp+=win?8:3;p.coins+=win?5:1;
+ setText('gameText',['✌️','✊','✋'][m]+' '+p.name+'의 선택! '+(win?'이겼어요! +5 블룸 코인':n===m?'비겼어요! +1 블룸 코인':'아쉽지만 +1 블룸 코인'));
+ say(p.energy<=10?'즐거웠어! 이제 너무 피곤해ㅠㅠ 재워 줄래? 🥺':'같이 놀아서 즐거워! 이겨도 져도 재미있지? 🎉',p.energy<=10?'💤':'🎉');render()
+}
+function rename(){if(!allowCare())return;let n=prompt('블루미의 이름을 지어 주세요.',p.name);if(n&&n.trim()&&allowCare()){touch();p.name=n.trim().slice(0,12);say('새 이름 마음에 들어! 😊','💕');render()}}
+function resetPet(){if(!allowCare())return;if(confirm('지금까지의 성장 기록을 지울까요?')&&allowCare()){p=fresh();lastHint='';lastMode='';say('안녕! 처음 만나네! 😊','💕');render()}}
+render();setInterval(render,1000);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)render()});
+</script></html>
