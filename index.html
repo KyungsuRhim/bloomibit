@@ -3,9 +3,23 @@
 .extra{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:15px}.extra button{color:#514264;background:#e8dbff;border:1px solid #ad98d4;box-shadow:0 3px 0 #9a82bd;font-weight:800;font-size:13px;padding:13px 6px;border-radius:13px}.extra button:active{transform:translateY(3px);box-shadow:none}.pet{width:160px;height:160px}.shop{width:min(420px,calc(100% - 22px));max-width:none;max-height:88dvh;overflow:auto;background:#fffaf1;box-shadow:0 12px 40px #32234344;padding:20px}.shop h2{font-size:21px;margin:0 0 5px}.shop p{font-size:12px;color:#80748a;margin:0 0 18px}.choices{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}.choice{background:#f1e9fc;border:2px solid transparent!important;border-radius:13px!important;margin:0!important;padding:8px 2px!important;display:grid;justify-items:center;gap:4px;color:#514264;min-width:0;font-size:12px;font-weight:bold}.choice.selected{border-color:#8e71ca!important;background:#e3d3ff}.choice canvas{width:68px;height:68px;image-rendering:pixelated;background:#dae7b5;border-radius:10px}.choice span{line-height:1.3}.shop h3{font-size:14px;margin:17px 0 8px}.close-shop{width:100%;margin-top:18px!important;font-weight:bold;color:#493b5d;padding:13px!important;background:#c8b5ee!important}.shop-preview{display:flex;align-items:center;gap:14px;padding:9px;background:#e0e9c3;border:2px solid #a9b78c;border-radius:14px}.shop-preview canvas{width:96px;height:96px;image-rendering:pixelated}.shop-preview strong{font-size:15px;color:#536341}.shop-preview small{display:block;letter-spacing:0;font-size:12px;color:#596b49;margin-top:7px}.energy-note{font-size:12px}
 
 .top{align-items:center;gap:8px}.top #stage{overflow-wrap:anywhere}.top #clock{white-space:nowrap}.statebar{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:9px 0 4px;font-size:11px;color:#4b5a42}.statebar strong{padding:4px 8px;background:#c6d6a4;border-radius:8px;white-space:nowrap}.night .statebar{color:#394650}.night .statebar strong{background:#96a7b5}.message{background:#f3f7df;border:1px solid #aab98a;border-radius:12px;margin-top:9px;padding:10px 8px;min-height:61px;display:grid;align-content:center;gap:3px;text-align:left;font-size:13px;font-weight:600}.night .message{background:#dce3e8;border-color:#9eacb6}.speaker{font-size:10px;color:#667653;font-weight:800}.night .speaker{color:#536573}.message span:last-child{line-height:1.5}.controls button:disabled,.extra button:disabled,.footer button:disabled,.game button:disabled{opacity:.45;cursor:not-allowed;box-shadow:none;transform:none}.resting .pet{animation:none}.food-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.food-option{display:grid;gap:5px;text-align:left;background:#f1e9fc!important;border:1px solid #d4c2ec!important;padding:12px!important;margin:0!important;border-radius:14px!important;color:#514264}.food-option:disabled{opacity:.45;cursor:not-allowed}.food-emoji{font-size:31px}.food-option strong{font-size:14px}.food-option small{letter-spacing:0;color:#6f627b;font-size:11px;line-height:1.4}.food-status{background:#e7efce;padding:9px 12px;border-radius:10px;line-height:1.5;font-size:12px;font-weight:bold;margin-bottom:13px;color:#526240}.food-foot{font-size:11px!important;margin-top:12px!important;line-height:1.5}.night .scene{background:linear-gradient(#8d9eac 85%,#718490 85%)}@media(max-width:360px){body{padding:10px}.shell{padding:16px}.screen{padding:10px}.controls{gap:9px}.extra{gap:7px}}@media(prefers-reduced-motion:reduce){.pet{animation:none}}
-</style><main><header>BLOOMIBIT<small style="display:block;font-size:10px">LITTLE BITS, GROWING HEARTS.</small></header><div class="shell" id="shell"><div class="screen"><div class="top"><span id="stage"></span><span id="clock"></span></div><div class="statebar"><strong id="state"></strong><span id="recovery"></span></div><div class="scene"><canvas class="pet" id="pet" width="32" height="32"></canvas><span class="spark" id="spark"></span><span class="poop" id="poop"></span></div><div class="message" aria-live="polite"><span class="speaker" id="speaker"></span><span id="message"></span></div><div class="stats" id="stats"></div></div><div class="controls"><button id="feedBtn" onclick="openFood()"><b>🍙</b>먹이 주기</button><button id="playBtn" onclick="openGame()"><b>🎮</b>놀아주기</button><button id="cleanBtn" onclick="act('clean')"><b>🫧</b>씻기기</button><button id="sleepBtn" onclick="act('sleep')"><b>🌙</b><span id="sleepLabel">취침</span></button><button id="loveBtn" onclick="act('love')"><b>💗</b>쓰다듬기</button><button id="healBtn" onclick="act('heal')"><b>💊</b>치료하기</button></div><div class="extra"><button id="pickerBtn" onclick="openPicker()">🐾 블루미 선택</button><button id="wardrobeBtn" onclick="openWardrobe()">👕 옷장</button></div></div><div class="footer"> <span id="info"></span><br><span>🌙 취침 20:30 · ☀️ 기상 08:30</span><br>자동 저장 · <button id="renameBtn" onclick="rename()">이름 변경</button> · <button id="resetBtn" onclick="resetPet()">새로 시작</button></div></main><dialog id="game"><h3>가위바위보!</h3><p id="gameText">무엇을 낼까요?</p><div class="game"><button onclick="play(0)">✌️</button><button onclick="play(1)">✊</button><button onclick="play(2)">✋</button></div><button onclick="document.getElementById('game').close()">닫기</button></dialog><dialog class="shop" id="picker"><h2>나의 블루미</h2><p>나와 함께 자랄 블루미의 모습을 선택해요. 성장 기록은 그대로 유지돼요.</p><div id="speciesChoices" class="choices"></div><button class="close-shop" onclick="$('picker').close()">완료</button></dialog>
+
+[hidden]{display:none!important}.lobby{background:#fffaf1;border:1px solid #e0d6c7;border-radius:26px;margin:20px 0 14px;padding:20px;box-shadow:0 8px 24px #55436714}.lobby h1{font-size:22px;letter-spacing:-.6px;margin:15px 0 7px}.lobby p{font-size:13px;line-height:1.55;margin:0 0 14px;color:#74667d}.accountbar{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:12px;color:#786b83;min-height:32px}.accountbar button,.linkbtn{background:transparent;border:0;text-decoration:underline;color:#79648f;font-size:12px;padding:6px}.primary{display:block;width:100%;padding:13px;border-radius:12px;background:#9276cc;color:white;font-weight:800;box-shadow:0 3px 0 #7155a8}.primary:disabled{opacity:.5;box-shadow:none}.status-note{font-size:12px!important;border-radius:10px;padding:10px;background:#ece4fa;color:#614b84!important;margin:10px 0!important}.status-note.success{background:#e3edce;color:#4b6737!important}.status-note.error{background:#fbe4df;color:#9b4e43!important}.pet-list{display:grid;gap:10px;margin:13px 0}.pet-card{display:flex;align-items:center;gap:11px;border:1px solid #e1d4ed;background:#f6eefc;border-radius:16px;padding:10px;text-align:left;color:#514264;width:100%}.pet-card canvas{flex:none;width:72px;height:72px;image-rendering:pixelated;background:#dae7b5;border-radius:10px}.pet-meta{flex:1;min-width:0;display:grid;gap:5px}.pet-meta strong{font-size:16px;overflow-wrap:anywhere}.pet-meta small{font-size:11px;letter-spacing:0;color:#786b83;line-height:1.4}.pet-card .arrow{font-size:23px;color:#9a82bd}.new-pet{background:#e9def9;color:#5c4680;box-shadow:none;border:1px dashed #af96db}.new-pet:disabled{opacity:.5}.form-label{font-weight:bold;font-size:13px;margin:16px 0 7px;display:block}.actions-row{display:grid;grid-template-columns:1fr 1fr;gap:9px}.actions-row button{font-size:13px;padding:12px;margin:10px 0 0!important;font-weight:800}.actions-row .primary{background:#9276cc;color:white}.save-state{font-size:11px;color:#715b8a;margin-top:10px}.sleep-confirm p{font-size:14px;line-height:1.5}.sleep-confirm h2{font-size:20px;margin:0 0 10px}.sleep-confirm .status-note{margin-top:10px}.mini-header{display:flex;justify-content:space-between;gap:10px;align-items:center;padding:4px 8px;color:#79648f;font-size:11px}.mini-header strong{font-size:12px}.footer .save-state{display:block}
+</style><main><header>BLOOMIBIT<small style="display:block;font-size:10px">LITTLE BITS, GROWING HEARTS.</small></header><section class="lobby" id="lobby">
+<div class="accountbar"><span id="accountLabel">Firebase 연결 중…</span><button id="logoutBtn" hidden onclick="logout()">로그아웃</button></div>
+<h1>나의 블루미 친구들</h1><p>오늘은 어떤 친구와 함께할까?</p>
+<div id="lobbyNotice" class="status-note" role="status">연결하고 있어요…</div>
+<button id="loginBtn" class="primary" onclick="login()" disabled>Google 계정으로 로그인</button>
+<div id="petList" class="pet-list"></div>
+<button id="createBtn" class="primary new-pet" onclick="openCreate()" hidden>＋ 새로운 블루미 만들기</button>
+<button id="importBtn" class="linkbtn" onclick="importLegacy()" hidden>이 기기의 기존 육성 기록 가져오기</button>
+<button id="refreshBtn" class="linkbtn" onclick="refreshLobby()" hidden>기록 새로고침</button>
+</section>
+<div id="gameView" hidden><div class="mini-header"><strong id="activeLabel"></strong><span>기기 임시 저장 중</span></div><div class="shell" id="shell"><div class="screen"><div class="top"><span id="stage"></span><span id="clock"></span></div><div class="statebar"><strong id="state"></strong><span id="recovery"></span></div><div class="scene"><canvas class="pet" id="pet" width="32" height="32"></canvas><span class="spark" id="spark"></span><span class="poop" id="poop"></span></div><div class="message" aria-live="polite"><span class="speaker" id="speaker"></span><span id="message"></span></div><div class="stats" id="stats"></div></div><div class="controls"><button id="feedBtn" onclick="openFood()"><b>🍙</b>먹이 주기</button><button id="playBtn" onclick="openGame()"><b>🎮</b>놀아주기</button><button id="cleanBtn" onclick="act('clean')"><b>🫧</b>씻기기</button><button id="sleepBtn" onclick="act('sleep')"><b>🌙</b><span id="sleepLabel">취침 · 저장</span></button><button id="loveBtn" onclick="act('love')"><b>💗</b>쓰다듬기</button><button id="healBtn" onclick="act('heal')"><b>💊</b>치료하기</button></div><div class="extra"><button id="wakeBtn" onclick="wakeUp()">☀️ 깨우기</button><button id="wardrobeBtn" onclick="openWardrobe()">👕 옷장</button></div></div><div class="footer"> <span id="info"></span><br><span>🌙 취침 20:30 · ☀️ 기상 08:30</span><br><span class="save-state" id="localNote">기기에 임시 저장 · 취침 시 클라우드 저장</span><button id="renameBtn" onclick="rename()">이름 변경</button></div></div></main><dialog id="game"><h3>가위바위보!</h3><p id="gameText">무엇을 낼까요?</p><div class="game"><button onclick="play(0)">✌️</button><button onclick="play(1)">✊</button><button onclick="play(2)">✋</button></div><button onclick="document.getElementById('game').close()">닫기</button></dialog>
 <dialog class="shop" id="wardrobe"><h2>나만의 옷장</h2><p>옷과 모자를 자유롭게 조합해요.</p><div class="shop-preview"><canvas id="wardrobePreview" width="32" height="32"></canvas><div><strong id="outfitName"></strong><small>선택하면 바로 착용돼요!</small></div></div><h3>옷</h3><div class="choices" id="clothesChoices"></div><h3>모자 &amp; 장식</h3><div class="choices" id="hatChoices"></div><button class="close-shop" onclick="$('wardrobe').close()">완료</button></dialog>
 <dialog class="shop" id="foodMenu"><h2>오늘의 메뉴</h2><p>무엇을 먹을까? 맛있는 한 끼를 골라 줘!</p><div class="food-status" id="foodStatus"></div><h3>든든한 한 끼</h3><div class="food-grid" id="mealChoices"></div><h3>가끔 즐기는 간식</h3><div class="food-grid" id="snackChoices"></div><p class="food-foot">음식 효과는 게임 안에서만 적용되는 가상의 능력치야. 간식은 기분을 좋게 해 주지만 블루미가 가끔 배탈이 날 수도 있어.</p><button class="close-shop" onclick="$('foodMenu').close()">닫기</button></dialog>
+<dialog class="shop" id="createPet"><h2>새로운 블루미</h2><p>친구의 모습과 이름을 골라 주세요.</p><div id="createChoices" class="choices"></div><label class="form-label" for="createName">이름 (최대 12글자)</label><input id="createName" maxlength="12" placeholder="예: 루미" autocomplete="off"><div class="actions-row"><button onclick="$('createPet').close()">취소</button><button class="primary" onclick="createCharacter()">만들기</button></div></dialog>
+<dialog class="shop sleep-confirm" id="sleepConfirm"><h2>🌙 잘 자, 블루미!</h2><p id="sleepQuestion">지금까지의 육성 기록을 저장하고 캐릭터 선택 화면으로 돌아갈까요?</p><div id="saveNotice" class="status-note" hidden role="status"></div><div class="actions-row"><button id="cancelSave" onclick="$('sleepConfirm').close()">계속 놀기</button><button class="primary" id="confirmSave" onclick="sleepAndSave()">취침하고 저장</button></div><button class="close-shop" id="copySave" hidden onclick="saveAsCopy()">다른 캐릭터로 복사해서 저장</button></dialog>
 <script>
 // BLOOMIBIT: persistent care simulation. All clock calculations use device local time.
 const $=id=>document.getElementById(id),key='pocket-pet-v1';
@@ -15,9 +29,16 @@ const clamp=n=>Math.max(0,Math.min(100,n));
 const randomInt=(lo,hi)=>lo+Math.floor(Math.random()*(hi-lo+1));
 const isNight=(time)=>{const d=new Date(time),m=d.getHours()*60+d.getMinutes();return m>=1230||m<510};
 function nextBoundary(time){const d=new Date(time);if(d.getHours()*60+d.getMinutes()<510){d.setHours(8,30,0,0);return +d}if(d.getHours()*60+d.getMinutes()<1230){d.setHours(20,30,0,0);return +d}d.setDate(d.getDate()+1);d.setHours(8,30,0,0);return +d}
-let p=fresh();try{const saved=JSON.parse(localStorage.getItem(key)||'{}');p={...p,...saved};if(!('lastAction'in saved))p.lastAction=p.last;if(!('nap'in saved))p.nap=!!saved.sleep&&!isNight(p.last)}catch(e){}
+let p=fresh(),activeId=null,account=null,cloud=null,records={},loading=false,saving=false,selectedSpecies='rabbit',authEpoch=0,conflict=false,localOK=true;
 let msg='안녕! 오늘도 만나서 반가워! 😊',effect='',lastTalk=0,nextTalk=0,holdUntil=0,lastHint='',lastMode='';
-function save(){try{localStorage.setItem(key,JSON.stringify(p))}catch(e){}}
+const MAX_PETS=20;
+const cacheKey=uid=>'bloomibit-v2:'+uid;
+const copy=x=>JSON.parse(JSON.stringify(x));
+const newId=()=>typeof crypto!=='undefined'&&crypto.randomUUID?crypto.randomUUID():Date.now().toString(36)+'-'+Math.random().toString(36).slice(2);
+function readJSON(k,fallback){try{return JSON.parse(localStorage.getItem(k)||'null')??fallback}catch(e){return fallback}}
+function normalize(raw){const base=fresh(),x={...base,...raw};for(const k of ['food','fun','clean','energy','health'])x[k]=Number.isFinite(x[k])?clamp(x[k]):base[k];for(const k of ['xp','coins'])x[k]=Number.isFinite(x[k])?Math.max(0,x[k]):0;for(const k of ['born','last','lastAction'])x[k]=Number.isFinite(x[k])?Math.min(Date.now(),Math.max(0,x[k])):Date.now();if(raw&&!('lastAction'in raw))x.lastAction=x.last;if(raw&&!('nap'in raw))x.nap=!!raw.sleep&&!isNight(x.last);x.name=typeof x.name==='string'?x.name.slice(0,12)||'모찌':'모찌';x.nap=!!x.nap;x.sleep=!!x.sleep;x.sick=!!x.sick;return x}
+function persist(){if(!account)return false;try{localStorage.setItem(cacheKey(account.uid),JSON.stringify(records));localOK=true;return true}catch(e){localOK=false;return false}}
+function save(){if(!account||!activeId||!records[activeId]||saving)return;records[activeId].state=copy(p);records[activeId].dirty=true;persist()}
 function say(text,emoji='',hold=10000){msg=text;effect=emoji;lastTalk=Date.now();holdUntil=lastTalk+hold;nextTalk=lastTalk+randomInt(BALANCE.talkMin,BALANCE.talkMax)}
 function modeAt(t=Date.now()){if(isNight(t))return'night';if(p.nap)return'nap';return t-p.lastAction>=BALANCE.restAfter?'rest':'awake'}
 function advance(now=Date.now()){
@@ -43,9 +64,9 @@ function advance(now=Date.now()){
  if(p.nap&&p.energy>=100){p.nap=false;p.lastAction=now}
  p.last=now;p.sleep=['night','nap'].includes(modeAt(now));save()
 }
-function blocked(){return isNight(Date.now())||p.nap||p.energy<=10}
+function blocked(){return !activeId||saving||isNight(Date.now())||p.nap||p.energy<=10}
 function touch(){p.lastAction=Date.now()}
-function allowCare(){advance();if(blocked()){render();return false}return true}
+function allowCare(){if(!activeId||saving)return false;advance();if(blocked()){render();return false}return true}
 function needsHint(mode){
  if(mode==='night')return {key:'night',text:'쿨쿨… 내일 아침 8시 30분에 만나! 좋은 꿈 꿔 🌙',emoji:'💤'};
  if(mode==='nap')return {key:'nap',text:'조금만 자고 올게. 기다려 줘서 고마워! 😴',emoji:'💤'};
@@ -106,7 +127,6 @@ if(pet.sick||pet.health<35)r(16,11,2,2,'#93a8a2')
 }
 function draw(){art($('pet'),p);$('pet').className='pet'+(p.sleep?' sleep':'')}
 function optionsFor(container,items,field){let el=$(container);el.replaceChildren();Object.entries(items).forEach(([id,item])=>{let b=document.createElement('button');b.type='button';b.className='choice'+(p[field]===id?' selected':'');b.setAttribute('aria-pressed',String(p[field]===id));let canvas=document.createElement('canvas');canvas.width=canvas.height=32;let label=document.createElement('span');label.textContent=typeof item==='string'?item:item.name;b.append(canvas,label);art(canvas,{...p,[field]:id,sleep:false});b.onclick=()=>{if(!allowCare())return;touch();p[field]=id;say(field==='species'?'새로운 모습이야! ✨':'새 옷이 마음에 들어! 💕','✨');render();if(field==='species')optionsFor('speciesChoices',species,'species');else refreshWardrobe()};el.append(b)})}
-function openPicker(){if(!allowCare())return;touch();optionsFor('speciesChoices',species,'species');$('picker').showModal()}
 function refreshWardrobe(){art($('wardrobePreview'),{...p,sleep:false});$('outfitName').textContent=clothes[p.clothes]+' · '+hats[p.hat];optionsFor('clothesChoices',clothes,'clothes');optionsFor('hatChoices',hats,'hat')}
 function openWardrobe(){if(!allowCare())return;touch();refreshWardrobe();$('wardrobe').showModal()}
 const foods=[
@@ -137,7 +157,7 @@ function feed(id){
 }
 function setText(id,value){const e=$(id);if(e.textContent!==value)e.textContent=value}
 function render(){
- advance();const now=Date.now(),mode=modeAt(now),lock=blocked(),night=mode==='night',nap=mode==='nap';chatter(mode,now);
+ if(!activeId||saving)return;advance();const now=Date.now(),mode=modeAt(now),lock=blocked(),night=mode==='night',nap=mode==='nap';chatter(mode,now);
  $('shell').classList.toggle('night',night||nap);$('shell').classList.toggle('resting',mode==='rest');
  setText('stage',p.name+' · '+(species[p.species]||species.rabbit).name+' · '+(p.xp>=100?'성체':p.xp>=35?'성장기':'아기'));
  setText('clock',new Date(now).toLocaleTimeString('ko-KR',{hour:'2-digit',minute:'2-digit'}));
@@ -147,18 +167,13 @@ function render(){
  setText('spark',night||nap?'Z z':mode==='rest'?'🌿':effect);setText('poop',p.clean<45?'💩':'');
  $('stats').innerHTML=[['food','🍙 포만감'],['fun','💗 행복'],['clean','🫧 청결'],['energy','⚡ 체력'],['health',p.sick?'💊 건강 (아픔)':'✚ 건강'],['xp','★ 성장']].map(([k,l])=>`<div class="stat">${l} ${Math.min(100,Math.round(p[k]))}%<div class="track"><div class="fill" style="width:${Math.min(100,p[k])}%;background:${p[k]<25&&k!=='xp'?'#b66b56':''}"></div></div></div>`).join('');
  setText('info',`함께한 날 ${Math.floor((now-p.born)/86400000)+1}일 · 🪙 ${p.coins} Bloom Coin`);
- for(const id of ['feedBtn','playBtn','cleanBtn','loveBtn','healBtn','pickerBtn','wardrobeBtn','renameBtn','resetBtn'])$(id).disabled=lock;
- $('sleepBtn').disabled=night||(nap&&p.energy<=10);setText('sleepLabel',night?'취침 중':nap?'기상':'취침');
- if(lock)for(const id of ['game','picker','wardrobe','foodMenu'])if($(id).open)$(id).close();
+ for(const id of ['feedBtn','playBtn','cleanBtn','loveBtn','healBtn','wardrobeBtn','renameBtn'])$(id).disabled=lock;
+ $('sleepBtn').disabled=saving;setText('sleepLabel',night||nap?'저장하고 나가기':'취침 · 저장');$('wakeBtn').disabled=night||!nap||p.energy<=10||saving;setText('localNote',localOK?'기기에 임시 저장 · 취침 시 클라우드 저장':'기기 저장에 실패했어요. 취침 시 클라우드에 저장해 주세요.');
+ if(lock)for(const id of ['game','wardrobe','foodMenu'])if($(id).open)$(id).close();
  draw();save()
 }
 function act(a){
- advance();if(a==='sleep'){
-  if(isNight(Date.now())){render();return}
-  if(p.nap){if(p.energy<=10){render();return}p.nap=false;touch();say('잘 잤어! 다시 함께 놀 수 있어 ☀️','☀️')}
-  else{touch();p.nap=true;say('이제 잠들게. 좋은 꿈 꿀 거야! 😴','💤')}
-  render();return
- }
+ if(!activeId||saving)return;advance();if(a==='sleep'){openSleep();return}
  if(!allowCare())return;touch();let xp=0;
  switch(a){
  case'feed':openFood();return;
@@ -176,7 +191,86 @@ function play(n){
  say(p.energy<=10?'즐거웠어! 이제 너무 피곤해ㅠㅠ 재워 줄래? 🥺':'같이 놀아서 즐거워! 이겨도 져도 재미있지? 🎉',p.energy<=10?'💤':'🎉');render()
 }
 function rename(){if(!allowCare())return;let n=prompt('블루미의 이름을 지어 주세요.',p.name);if(n&&n.trim()&&allowCare()){touch();p.name=n.trim().slice(0,12);say('새 이름 마음에 들어! 😊','💕');render()}}
-function resetPet(){if(!allowCare())return;if(confirm('지금까지의 성장 기록을 지울까요?')&&allowCare()){p=fresh();lastHint='';lastMode='';say('안녕! 처음 만나네! 😊','💕');render()}}
-render();setInterval(render,1000);
-document.addEventListener('visibilitychange',()=>{if(!document.hidden)render()});
+function wakeUp(){if(!activeId||saving)return;advance();if(isNight(Date.now())||!p.nap||p.energy<=10)return;p.nap=false;touch();say('잘 잤어! 다시 함께 놀자 ☀️','☀️');render()}
+function notice(text,type=''){setText('lobbyNotice',text);$('lobbyNotice').className='status-note'+(type?' '+type:'');$('lobbyNotice').hidden=!text}
+function setSaveNotice(text,type=''){setText('saveNotice',text);$('saveNotice').className='status-note'+(type?' '+type:'');$('saveNotice').hidden=!text}
+function showLobby(){activeId=null;$('gameView').hidden=true;$('lobby').hidden=false;drawLobby()}
+function drawLobby(){
+ const logged=!!account;$('loginBtn').hidden=logged;$('logoutBtn').hidden=!logged;$('refreshBtn').hidden=!logged;$('createBtn').hidden=!logged;$('createBtn').disabled=loading||Object.keys(records).length>=MAX_PETS;$('refreshBtn').disabled=loading;$('logoutBtn').disabled=loading||saving;
+ setText('accountLabel',logged?(account.displayName||'Google 계정'):'Google 계정으로 시작');
+ const list=$('petList');list.replaceChildren();
+ if(logged&&!loading){Object.entries(records).sort((a,b)=>(a[1].state.born||0)-(b[1].state.born||0)).forEach(([id,entry])=>{
+  const b=document.createElement('button');b.className='pet-card';b.type='button';
+  const cv=document.createElement('canvas');cv.width=cv.height=32;art(cv,{...entry.state,sleep:false});
+  const meta=document.createElement('span');meta.className='pet-meta';const name=document.createElement('strong');name.textContent=entry.state.name;
+  const kind=document.createElement('small');kind.textContent=(species[entry.state.species]||species.rabbit).name+' · '+(entry.state.xp>=100?'성체':entry.state.xp>=35?'성장기':'아기');
+  const stamp=document.createElement('small');stamp.textContent=entry.conflict?'⚠ 다른 기기의 저장과 충돌':entry.dirty?'기기에만 임시 저장':entry.savedAt?'☁ 저장 완료 '+new Date(entry.savedAt).toLocaleString('ko-KR',{month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit'}):'☁ 서버 저장됨';
+  meta.append(name,kind,stamp);const arrow=document.createElement('span');arrow.className='arrow';arrow.textContent='›';b.append(cv,meta,arrow);b.onclick=()=>chooseCharacter(id);list.append(b)
+ })}
+ const legacy=readJSON(key,null);$('importBtn').hidden=!logged||loading||!legacy||!!readJSON('bloomibit-legacy-imported',false)||Object.keys(records).length>=MAX_PETS;
+}
+async function login(){if(!cloud)return;$('loginBtn').disabled=true;notice('구글 로그인 창을 확인해 주세요.');try{await cloud.login()}catch(e){notice('로그인 실패: '+(e.code||'다시 시도해 주세요.')+' · 일반 브라우저에서 접속해 주세요.','error')}finally{$('loginBtn').disabled=false}}
+async function logout(){if(!cloud||saving)return;try{await cloud.logout()}catch(e){notice('로그아웃하지 못했어요. 다시 시도해 주세요.','error')}}
+async function onCloudAuth(user){const epoch=++authEpoch;account=user;activeId=null;records=user?readJSON(cacheKey(user.uid),{}):{};loading=!!user;showLobby();if(!user){notice('구글 계정으로 로그인하면 다른 기기에서도 이어서 키울 수 있어요.');$('loginBtn').disabled=false;return}await refreshLobby(epoch)}
+function mergeRemote(remote){const merged={};for(const [id,server] of Object.entries(remote||{})){if(!server||!server.state)continue;const local=records[id];const remoteEntry={state:normalize(server.state),rev:Number(server.rev)||0,savedAt:Number(server.savedAt)||0,dirty:false};if(local&&local.dirty){if(local.rev===remoteEntry.rev) {merged[id]={...local,conflict:false};}else{merged[id]={...local,conflict:true,remote:remoteEntry}}}else{merged[id]=remoteEntry}}
+ for(const [id,local] of Object.entries(records)){if(!merged[id]&&local.dirty)merged[id]=local}return merged}
+async function refreshLobby(epoch=authEpoch){if(!account||!cloud)return;const uid=account.uid;loading=true;drawLobby();notice('클라우드에서 캐릭터를 불러오는 중…');try{const remote=await cloud.load(uid);if(epoch!==authEpoch||account?.uid!==uid)return;records=mergeRemote(remote);persist();notice(Object.keys(records).length?'친구를 선택해서 놀아 주세요!':'새로운 블루미를 만들어 볼까요?')}catch(e){if(epoch!==authEpoch)return;notice('클라우드에 연결하지 못했어요. 이 기기의 임시 기록은 사용할 수 있지만 저장하려면 인터넷이 필요해요.','error')}finally{if(epoch===authEpoch){loading=false;drawLobby()}}}
+function openCreate(){if(!account||loading||Object.keys(records).length>=MAX_PETS)return;selectedSpecies='rabbit';$('createName').value='';drawCreateChoices();$('createPet').showModal()}
+function drawCreateChoices(){const box=$('createChoices');box.replaceChildren();for(const [id,sp] of Object.entries(species)){const b=document.createElement('button');b.type='button';b.className='choice'+(selectedSpecies===id?' selected':'');b.setAttribute('aria-pressed',String(selectedSpecies===id));const cv=document.createElement('canvas');cv.width=cv.height=32;art(cv,{...fresh(),species:id});const label=document.createElement('span');label.textContent=sp.name;b.append(cv,label);b.onclick=()=>{selectedSpecies=id;drawCreateChoices()};box.append(b)}}
+function createCharacter(){if(!account||loading||Object.keys(records).length>=MAX_PETS)return;const name=$('createName').value.trim().slice(0,12);if(!name){$('createName').focus();return}const id=newId();records[id]={state:{...fresh(),name,species:selectedSpecies},rev:0,savedAt:0,dirty:true};persist();$('createPet').close();chooseCharacter(id)}
+function importLegacy(){if(!account||loading||Object.keys(records).length>=MAX_PETS||readJSON('bloomibit-legacy-imported',false))return;const raw=readJSON(key,null);if(!raw||!confirm('이 브라우저의 기존 블루미를 현재 로그인한 계정으로 가져올까요? 취침 시 서버에 저장돼요.'))return;const id=newId();records[id]={state:normalize(raw),rev:0,savedAt:0,dirty:true};if(persist())try{localStorage.setItem('bloomibit-legacy-imported','true')}catch(e){}chooseCharacter(id)}
+function chooseCharacter(id){if(!account||loading||!records[id])return;const entry=records[id];if(entry.conflict&&entry.remote){
+ if(Object.keys(records).length<MAX_PETS&&confirm('다른 기기에서 더 최신 기록이 있어요. 이 기기의 기록은 별도 블루미로 보관하고 최신 클라우드 기록을 불러올까요?')){
+  const forkId=newId();records[forkId]={state:copy(entry.state),rev:0,savedAt:0,dirty:true};records[id]=copy(entry.remote);persist()
+ }
+ }activeId=id;p=normalize(records[id].state);lastHint='';lastMode='';holdUntil=0;nextTalk=0;$('lobby').hidden=true;$('gameView').hidden=false;setText('activeLabel',p.name+'와 함께');advance();render()}
+function openSleep(){if(!activeId||saving)return;conflict=false;setText('sleepQuestion',p.name+'의 지금까지 육성 기록을 저장하고 캐릭터 선택 화면으로 돌아갈까요?');setSaveNotice('');$('copySave').hidden=true;$('confirmSave').disabled=false;$('cancelSave').disabled=false;$('sleepConfirm').showModal()}
+$('sleepConfirm').addEventListener('cancel',e=>{if(saving)e.preventDefault()});
+async function sleepAndSave(asCopy=false){
+ if(!activeId||!account||!cloud||saving)return;const uid=account.uid,epoch=authEpoch,id=activeId,entry=records[id];if(!entry)return;
+ if(asCopy&&Object.keys(records).length>=MAX_PETS){setSaveNotice('캐릭터는 최대 20마리까지 만들 수 있어요.','error');return}
+ advance();const snapshot=copy(p);const now=Date.now();snapshot.last=now;snapshot.lastAction=now;snapshot.nap=!isNight(now)&&snapshot.energy<100;snapshot.sleep=true;
+ const saveId=asCopy?newId():id,baseRev=asCopy?0:entry.rev;
+ saving=true;setSaveNotice('클라우드에 저장하는 중…');$('confirmSave').disabled=true;$('cancelSave').disabled=true;$('copySave').disabled=true;
+ try{
+  const result=await cloud.commit(uid,saveId,baseRev,snapshot);
+  if(epoch!==authEpoch||account?.uid!==uid)return;
+  if(asCopy){records[id]={...entry,state:copy(p),dirty:true};} 
+  records[saveId]={state:snapshot,rev:result.rev,savedAt:result.savedAt,dirty:false};
+  persist();$('sleepConfirm').close();showLobby();notice(snapshot.name+'의 육성 기록이 저장됐어요! ☁️ 다른 기기에서도 이어서 놀 수 있어요.','success')
+ }catch(e){
+  if(epoch!==authEpoch)return;
+  if(e.code==='bloomibit/conflict'){conflict=true;records[id].conflict=true;persist();setSaveNotice('다른 기기에서 더 최신 기록을 저장했어요. 덮어쓰지 않았어요. 이 기록을 별도 캐릭터로 저장하거나 계속 놀아 주세요.','error');$('copySave').hidden=false}
+  else{setSaveNotice('저장하지 못했어요. 화면을 닫지 말고 인터넷 연결을 확인한 뒤 다시 저장해 주세요.','error')}
+ }finally{if(epoch===authEpoch){saving=false;$('confirmSave').disabled=conflict;$('cancelSave').disabled=false;$('copySave').disabled=false;render()}}
+}
+function saveAsCopy(){if(conflict)return sleepAndSave(true)}
+window.attachCloud=api=>{cloud=api;$('loginBtn').disabled=false;api.observe(onCloudAuth)};
+window.cloudInitFailed=()=>{$('loginBtn').disabled=true;notice('Firebase를 연결하지 못했어요. 인터넷 연결을 확인하고 페이지를 새로고침해 주세요.','error')};
+setInterval(render,1000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)render()});drawLobby();
+</script>
+<script type="module">
+try {
+ const {initializeApp}=await import("https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js");
+ const {getAuth,GoogleAuthProvider,signInWithPopup,signOut,onAuthStateChanged}=await import("https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js");
+ const {getFirestore,doc,getDocFromServer,runTransaction}=await import("https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js");
+ const firebaseConfig={apiKey:"AIzaSyAfLk0llw15Iww1sxOPziA-9H_Iw_TKBbY",authDomain:"bloomibit.firebaseapp.com",projectId:"bloomibit",storageBucket:"bloomibit.firebasestorage.app",messagingSenderId:"183641921714",appId:"1:183641921714:web:71b89668b2c2b94b93d1ab"};
+ const app=initializeApp(firebaseConfig),auth=getAuth(app),db=getFirestore(app);
+ const ref=uid=>doc(db,"saves",uid);
+ window.attachCloud({
+  observe:callback=>onAuthStateChanged(auth,callback),
+  login:()=>{const provider=new GoogleAuthProvider();provider.setCustomParameters({prompt:"select_account"});return signInWithPopup(auth,provider)},
+  logout:()=>signOut(auth),
+  load:async uid=>{const snap=await getDocFromServer(ref(uid));return snap.exists()?(snap.data().characters||{}):{}},
+  commit:async(uid,id,baseRev,state)=>runTransaction(db,async tx=>{
+   const target=ref(uid),snap=await tx.get(target),characters=snap.exists()?(snap.data().characters||{}):{};
+   const actual=Number(characters[id]?.rev)||0;
+   if(actual!==baseRev){const e=new Error("새로운 저장 기록이 있습니다.");e.code="bloomibit/conflict";throw e}
+   if(!characters[id]&&Object.keys(characters).length>=20)throw new Error("캐릭터 한도");
+   const rev=actual+1,savedAt=Date.now();
+   tx.set(target,{schemaVersion:2,characters:{...characters,[id]:{state,rev,savedAt}}});
+   return {rev,savedAt};
+  })
+ });
+} catch(e){console.error("Firebase connection failed",e);window.cloudInitFailed()}
 </script></html>
